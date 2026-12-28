@@ -46,6 +46,10 @@ SEO_HEAD = '''<meta name="description" content="Compare AI model prices, find ch
 swap('<title>Jarod — Tokenomics Arbitrage</title>',
      '<title>Jarod — Tokenomics Arbitrage</title>\n' + SEO_HEAD)
 
+# one real h1 for search and screen readers; same look as before
+swap('<div class="brand-mark">JAROD <span>TOKENOMICS</span></div>\n      <div class="brand-sub">',
+     '<h1 class="brand-mark">JAROD <span>TOKENOMICS</span></h1>\n      <div class="brand-sub">')
+
 # engine goes in before the dashboard script so fetch('/api/...') is already served locally
 marker = "<script>\n// ── STATE ──"
 swap(marker, "<script>\n" + rd("src", "data.js") + "</script>\n<script>\n" + rd("src", "engine.js") + "</script>\n" + marker)
